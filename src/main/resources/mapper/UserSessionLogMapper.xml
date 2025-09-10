@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.demo.mapper.UserSessionLogMapper">
+
+  <insert id="insert" parameterType="com.example.demo.domain.UserSessionLogDTO">
+    INSERT INTO dbo.UserSessionLog (accountId, sessionId, lastLoginDate)
+    VALUES (#{accountId}, #{sessionId}, GETDATE())
+  </insert>
+
+  <select id="selectRecentByAccountId" resultType="com.example.demo.domain.UserSessionLogDTO">
+    SELECT TOP 1
+      no, accountId, sessionId, lastLoginDate
+<!--    FROM dbo.UserSessionLog WITH (NOLOCK)-->
+    FROM dbo.UserSessionLog
+    WHERE accountId = #{accountId}
+    ORDER BY lastLoginDate DESC
+  </select>
+
+  <select id="countByAccountIdAfter" resultType="long">
+    SELECT COUNT(*)
+    FROM dbo.UserSessionLog
+    WHERE accountId = #{accountId}
+    AND lastLoginDate <![CDATA[>]]> DATEADD(MINUTE, -30, GETDATE())
+  </select>
+
+  <update id="updateSessionId">
+    UPDATE dbo.UserSessionLog
+    SET sessionId = #{sessionId}, lastLoginDate = GETDATE()
+    WHERE accountId = #{accountId}
+  </update>
+
+  <delete id="deleteOlderThan">
+    DELETE FROM dbo.UserSessionLog
+    WHERE lastLoginDate   <![CDATA[<]]> #{before}
+  </delete>
+
+</mapper>

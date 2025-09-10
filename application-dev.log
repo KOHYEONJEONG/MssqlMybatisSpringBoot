@@ -1,0 +1,12 @@
+2025-09-08 10:17:29 DEBUG [http-nio-8081-exec-4] c.e.demo.interceptor.AuthInterceptor - preHandle :: requestURI=/api/sessions/second, session=null
+2025-09-08 10:17:29 DEBUG [http-nio-8081-exec-4] c.e.demo.interceptor.AuthInterceptor - preHandle :: (로그인 X)화면 이동 
+2025-09-08 10:17:43 DEBUG [http-nio-8081-exec-8] c.e.demo.interceptor.AuthInterceptor - preHandle :: requestURI=/api/sessions/second, session=org.apache.catalina.session.StandardSessionFacade@55d5c308
+2025-09-08 10:17:43 DEBUG [http-nio-8081-exec-8] org.mybatis.spring.SqlSessionUtils - Creating a new SqlSession
+2025-09-08 10:17:43 DEBUG [http-nio-8081-exec-8] org.mybatis.spring.SqlSessionUtils - SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5b1237c2] was not registered for synchronization because synchronization is not active
+2025-09-08 10:17:43 DEBUG [http-nio-8081-exec-8] o.s.jdbc.datasource.DataSourceUtils - Fetching JDBC Connection from DataSource
+2025-09-08 10:17:43 DEBUG [http-nio-8081-exec-8] o.m.s.t.SpringManagedTransaction - JDBC Connection [HikariProxyConnection@1596827768 wrapping ConnectionID:1 ClientConnectionId: 63abec4b-ed60-4f2c-92f3-77975a1d9f24] will not be managed by Spring
+2025-09-08 10:17:43 DEBUG [http-nio-8081-exec-8] c.e.d.m.U.selectRecentByAccountId - ==>  Preparing: SELECT TOP 1 no, accountId, sessionId, lastLoginDate FROM dbo.UserSessionLog WITH (NOLOCK) WHERE accountId = ? ORDER BY lastLoginDate DESC
+2025-09-08 10:17:43 DEBUG [http-nio-8081-exec-8] c.e.d.m.U.selectRecentByAccountId - ==> Parameters: kohj00(String)
+2025-09-08 10:17:43 DEBUG [http-nio-8081-exec-8] c.e.d.m.U.selectRecentByAccountId - <==      Total: 1
+2025-09-08 10:17:43 DEBUG [http-nio-8081-exec-8] org.mybatis.spring.SqlSessionUtils - Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5b1237c2]
+2025-09-08 10:17:43 DEBUG [http-nio-8081-exec-8] c.e.demo.interceptor.AuthInterceptor - preHandle :: (로그인 O)화면 이동 : accountId=kohj00, getSessionId=665D6295D8AF8444F2B0AF6FD4D0A93D
