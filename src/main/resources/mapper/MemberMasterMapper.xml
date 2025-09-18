@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.demo.mapper.MemberMasterMapper">
+
+  <insert id="insert" parameterType="com.example.demo.domain.MemberMasterDTO">
+    INSERT INTO MemberMaster (id, name, email, regDate)
+    VALUES (#{id}, #{name}, 'userEmail@naver.com', GETDATE())
+  </insert>
+
+  <select id="select" resultType="com.example.demo.domain.MemberMasterDTO">
+    SELECT TOP 10 *
+    FROM MemberMaster
+    WHERE id = #{id}
+    ORDER BY regDate DESC
+  </select>
+
+  <update id="update" parameterType="com.example.demo.domain.MemberMasterDTO">
+    UPDATE MemberMaster
+    SET name = #{name},
+        regDate = GETDATE()
+    WHERE id = #{id}
+  </update>
+
+  <delete id="delete" parameterType="com.example.demo.domain.MemberMasterDTO">
+    DELETE FROM MemberMaster
+    WHERE id = #{id}
+  </delete>
+
+</mapper>

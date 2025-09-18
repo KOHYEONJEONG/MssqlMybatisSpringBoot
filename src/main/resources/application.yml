@@ -1,7 +1,7 @@
 spring:
   datasource:
     driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
-    url: jdbc:sqlserver://127.0.0.1:1433;databaseName=TechOT;encrypt=true;trustServerCertificate=true;sendStringParametersAsUnicode=true
+    url: jdbc:sqlserver://127.0.0.1:1433;databaseName=KARI_2009;encrypt=true;trustServerCertificate=true;sendStringParametersAsUnicode=true
     username: sa
     password: '1234'
     hikari:

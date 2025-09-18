@@ -25,6 +25,7 @@ dependencies {
     implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:3.0.3'
     implementation 'com.microsoft.sqlserver:mssql-jdbc'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    implementation 'net.ttddyy:datasource-proxy:1.9' // 추가?
     // (테스트 코드에서도 Lombok 사용 가능하게 하려면)
     testCompileOnly 'org.projectlombok:lombok'
     testAnnotationProcessor 'org.projectlombok:lombok'
