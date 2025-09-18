@@ -12,6 +12,8 @@ import java.util.Collection;
 @Getter
 @AllArgsConstructor
 public class UserDetailsDto implements UserDetails {
+    
+    //UserDetails : 스프링에서 제공, 로그인에 사용되는 객체에 대해서 관리하는 클래스
 
     @Delegate
     private UserDto userDto;

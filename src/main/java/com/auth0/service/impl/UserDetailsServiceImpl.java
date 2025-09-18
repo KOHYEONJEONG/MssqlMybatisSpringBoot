@@ -1,7 +1,8 @@
-package com.auth0.service;
+package com.auth0.service.impl;
 
 import com.auth0.dto.UserDetailsDto;
 import com.auth0.dto.UserDto;
+import com.auth0.service.UserService;
 import org.springframework.security.authentication.AuthenticationServiceException;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -13,6 +14,7 @@ import org.springframework.util.StringUtils;
 
 import java.util.Collections;
 
+//UserDetailsService : 스프링에서 제공, Spring Security 서비스를 사용하기 위해 구현된 인터페이스, 실제 구현체를 생성하고 사용해야 함.
 @Service
 public class UserDetailsServiceImpl implements UserDetailsService {
 
